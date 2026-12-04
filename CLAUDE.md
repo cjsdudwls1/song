@@ -6,7 +6,7 @@
 - 응답은 한국어로.
 - 수치(BPM 정확도 등)에 대한 주장은 직접 계산·테스트한 것만 말한다. 추정이면 추정이라고 밝힌다.
 
-## 현재 상태 (2026-11-12 기준)
+## 현재 상태 (2026-12-04 기준)
 
 - 저장소 **Public**, 기본 브랜치 **`main`**.
 - GitHub Pages Source = **GitHub Actions**. `main`에 푸시하면 `.github/workflows/deploy.yml`이 `npm ci → npm test → npm run build → Pages 배포`.
@@ -41,8 +41,8 @@
 
 1. **실기기 테스트**: `docs/DEVICE_TEST.md` 26개 항목 결과가 비어 있음. 여자친구 피드백 대기 중.
    특히 #12(0.05 단위 배속 지원 여부), #8(반복 끊김), #21(BPM 정확도) 결과가 다음 개선의 기준.
-2. **힌트 문구 불일치**: `index.html` 118행 "탭을 4번 이상" vs 코드는 3번째 탭부터 표시. 문구를 "8번 정도"로 바꾸거나 최소 탭 수를 4로 올리는 것 중 택1(사용자에게 물어볼 것).
-3. **Actions 경고**: 배포 로그에 "Node.js 20 actions deprecated"(Node 24로 강제 실행). 배포에는 영향 없음. `actions/*` 버전 올릴 때 같이 정리.
+2. ~~힌트 문구 불일치~~ 2026-12-04 해결: 사용자 선택으로 코드(3번째 탭부터 표시)는 그대로 두고 `index.html` 문구를 "8번 정도 탭(틀리면 2초 쉬고 다시)"으로 변경.
+3. ~~Actions 경고~~ 2026-12-04 해결: deploy.yml 을 checkout@v7 · setup-node@v7 · upload-pages-artifact@v5 · deploy-pages@v5 로 올림.
 4. **옛 브랜치** `claude/dancer-music-player-mvp-7ga4ps`: `main`과 내용 동일. 지울지는 사용자에게 묻고 결정(임의 삭제 금지).
 
 ## 작업 규칙
